@@ -390,20 +390,36 @@ test("the viewer", async (t) => {
     assert.equal(button("product", "RTC").hasAttribute("aria-disabled"), false);
   });
 
-  await t.test("the strength slider drives the shadow alpha", async () => {
+  await t.test("the strength slider drives the shadow and highlight alpha", async () => {
+    const paint = () => map.getLayer("hillshade").paint;
+    // The slider's markup and the module start at the same strength.
+    assert.equal(el("hillshade-strength").value, "50");
+    assert.equal(el("hillshade-strength-value").textContent, "50%");
+    assert.deepEqual(new Set(paint()["hillshade-shadow-color"]), new Set(["rgba(0, 0, 0, 0.500)"]));
+    assert.deepEqual(new Set(paint()["hillshade-highlight-color"]), new Set(["rgba(255, 255, 255, 0.250)"]));
     input(el("hillshade-strength"), "20");
     await settle();
-    assert.equal(map.getLayer("hillshade").paint["hillshade-shadow-color"], "rgba(0, 0, 0, 0.200)");
+    assert.deepEqual(new Set(paint()["hillshade-shadow-color"]), new Set(["rgba(0, 0, 0, 0.200)"]));
+    assert.deepEqual(new Set(paint()["hillshade-highlight-color"]), new Set(["rgba(255, 255, 255, 0.100)"]));
     assert.equal(el("hillshade-strength-value").textContent, "20%");
+  });
+
+  await t.test("one shadow and one highlight per light", async () => {
+    const paint = map.getLayer("hillshade").paint;
+    const lights = paint["hillshade-illumination-direction"].length;
+    for (const property of ["illumination-altitude", "shadow-color", "highlight-color"]) {
+      assert.equal(paint[`hillshade-${property}`].length, lights, property);
+    }
   });
 
   await t.test("the shading is neutral, so the color ramp keeps its hue", async () => {
     // A hue of its own would shift the color map underneath it — a brown
     // shadow over cmc.lipari is no longer cmc.lipari.
     const gray = /^(#(?:0{6}|F{6})|rgba\((\d+), \2, \2, [\d.]+\))$/i;
-    for (const property of ["shadow", "highlight", "accent"]) {
-      const color = map.getLayer("hillshade").paint[`hillshade-${property}-color`];
-      assert.match(color, gray, `${property} is off-gray: ${color}`);
+    for (const property of ["shadow", "highlight"]) {
+      for (const color of map.getLayer("hillshade").paint[`hillshade-${property}-color`]) {
+        assert.match(color, gray, `${property} is off-gray: ${color}`);
+      }
     }
   });
 

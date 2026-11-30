@@ -233,20 +233,32 @@ function ensureTerrainSource() {
 
 const HILLSHADE_LAYER = "hillshade";
 
-const hillshade = { on: false, strength: 0.6 };
+const hillshade = { on: false, strength: 0.5 };
+
+/* Strength is the shadow alpha; highlights take half of it. */
+const HIGHLIGHT_SHARE = 0.5;
 
 /*
- * MapLibre has no blend modes or hillshade-opacity. Transparent highlights and
- * black shadows approximate multiply; strength controls shadow and accent alpha.
+ * Lights from the west, northwest and north, averaged. A sun at 30° leaves
+ * flat ground neutral.
+ */
+const LIGHTS = [270, 315, 360];
+const LIGHT_ALTITUDE = 30;
+
+/*
+ * Black shadows multiply the colors below by a gray, white highlights screen
+ * them, so the shading adds no hue. Highlights show relief where the color
+ * maps are near black.
  */
 function hillshadePaint(strength) {
+  const each = (value) => LIGHTS.map(() => value);
   return {
-    "hillshade-method": "igor",
-    "hillshade-illumination-direction": 315,
+    "hillshade-method": "multidirectional",
+    "hillshade-illumination-direction": LIGHTS,
+    "hillshade-illumination-altitude": each(LIGHT_ALTITUDE),
     "hillshade-exaggeration": 0.5,
-    "hillshade-highlight-color": "rgba(255, 255, 255, 0)",
-    "hillshade-shadow-color": `rgba(0, 0, 0, ${strength.toFixed(3)})`,
-    "hillshade-accent-color": `rgba(0, 0, 0, ${(strength * 0.5).toFixed(3)})`,
+    "hillshade-highlight-color": each(`rgba(255, 255, 255, ${(strength * HIGHLIGHT_SHARE).toFixed(3)})`),
+    "hillshade-shadow-color": each(`rgba(0, 0, 0, ${strength.toFixed(3)})`),
   };
 }
 

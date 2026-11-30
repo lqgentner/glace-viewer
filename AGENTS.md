@@ -204,8 +204,13 @@ inventories and Mapterhorn's coverage index allow caching and keep it.
   selection changes. Basemap switching also changes visibility rather than
   replacing the entire style and discarding data layers.
 - Hillshade and 3D share one lazily created DEM source. Keep hillshade neutral:
-  transparent highlights and black shadows darken the raster without tinting
-  its color map. The strength control changes shadow alpha.
+  black shadows and white highlights multiply and screen the raster by a gray
+  without tinting its color map; highlights show relief where a color map is
+  near black. The multidirectional method takes one color per light, and a
+  sun at 30° leaves flat ground neutral. The strength control is the shadow
+  alpha, and highlights take half of it. MapLibre's
+  `*-layer-blend` does not cover `hillshade` layers and would add nothing for
+  gray shading.
 - The 3D button is a toggle (`aria-pressed`) and changes both terrain and pitch.
   A tilt by hand (a gesture or key, which carries `originalEvent`) past 10°
   turns 3D on where the camera rests; one ending below levels the map in 2D.
