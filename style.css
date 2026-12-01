@@ -1295,6 +1295,11 @@ input[type="range"]:disabled { cursor: default; opacity: 0.4; }
 #about ul { margin: 0 0 8px; padding-left: 18px; }
 #about li + li { margin-top: 3px; }
 #about strong { font-weight: 600; }
+#about .about-citation {
+  padding-left: 1.5em;
+  text-indent: -1.5em;
+  overflow-wrap: anywhere;
+}
 #about a { color: var(--accent); }
 #about :is(a, .close):focus-visible {
   outline: 2px solid var(--accent);

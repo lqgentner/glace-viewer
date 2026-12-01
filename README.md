@@ -14,11 +14,13 @@
   <br />
   <a href="https://lqgentner.github.io/glace-viewer">🗺️ Web map</a>
   ·
-  <a href="https://source.coop/giuz/glace-alps">💾 Dataset on Source Coop</a>
+  <a href="https://source.coop/giuz/glace-alps">💾 Dataset</a>
   ·
   <a href="https://browser.portolan-sdi.org/#/external/data.source.coop/giuz/glace-alps/catalog.json">🧭 Portolan/STAC browser</a>
   ·
   <a href="https://github.com/lqgentner/glace-production">⚙️ Production pipeline</a>
+  ·
+  <a href="https://doi.org/10.31223/X5NV66">📄 Preprint</a>
 </p>
 
 ## About
@@ -104,6 +106,21 @@ beside each toggle and in [data/inventories.json](data/inventories.json).
 The viewer code is [MIT licensed](LICENSE). The glacier inventories, basemaps,
 and elevation data come from third parties and have their own licenses.
 Their attribution is displayed in GLACE Viewer.
+
+## Citing
+
+GLACE Viewer shows GLACE Alps. If you use the dataset, cite version 1.0 as:
+
+> Gentner, L. Q., Piermattei, L., & Wulf, H. (2026). *GLACE Alps* (Version 1.0)
+> [Data set]. LaRS - Language Repository of Switzerland.
+> https://doi.org/10.48656/60er-3j55
+
+The paper describing the dataset is under review in *Scientific Data*. Until it
+is published, cite the preprint:
+
+> Gentner, L. Q., Piermattei, L., & Wulf, H. (2026). *Annual Sentinel-1 coherence
+> and backscatter composites of the European Alps for glacier mapping* [Preprint].
+> EarthArXiv. https://doi.org/10.31223/X5NV66
 
 ## Third-party color maps
 
