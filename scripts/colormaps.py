@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["matplotlib", "cmcrameri"]
+# dependencies = ["matplotlib", "cmcrameri>=2"]
 # ///
 """Write js/colormaps.js: the viewer's color maps, 32 stops each.
 
