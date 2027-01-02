@@ -180,7 +180,7 @@ test("the close button, Escape and the edit button close the editor", async () =
 const at = (value) => value * 254 + 0.5;
 const position = (value) => `${((at(value) / 255) * 100).toFixed(3)}%`;
 const press = (type, clientX) =>
-  chart().dispatchEvent(new window.MouseEvent(type, { clientX, bubbles: true }));
+  chart().dispatchEvent(new window.PointerEvent(type, { clientX, pointerId: 1, bubbles: true }));
 const drag = async (from, to) => {
   press("pointerdown", from);
   press("pointermove", to);
@@ -225,8 +225,13 @@ test("a touch drags only across, so a swipe up or down scrolls the editor", asyn
   el("legend-edit").click();
   await settle();
   const touch = (type, clientX, clientY = 0) => {
-    const event = new window.MouseEvent(type, { clientX, clientY, bubbles: true });
-    Object.defineProperty(event, "pointerType", { value: "touch" });
+    const event = new window.PointerEvent(type, {
+      clientX,
+      clientY,
+      pointerId: 1,
+      pointerType: "touch",
+      bubbles: true,
+    });
     chart().dispatchEvent(event);
   };
   touch("pointerdown", at(0.2));
